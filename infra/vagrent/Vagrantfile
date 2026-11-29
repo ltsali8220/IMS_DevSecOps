@@ -8,6 +8,7 @@ Vagrant.configure("2") do |config|
     django.vm.box = "ubuntu/jammy64"
     django.vm.hostname = "django.local"
     django.vm.network "private_network", ip: "192.168.56.10"
+    django.vm.provision "shell", path: "django.sh"
 
     django.vm.provider "virtualbox" do |vb|
       vb.memory = 1024
@@ -19,6 +20,7 @@ Vagrant.configure("2") do |config|
     mysql.vm.box = "ubuntu/jammy64"
     mysql.vm.hostname = "mysql.local"
     mysql.vm.network "private_network", ip: "192.168.56.20"
+    mysql.vm.provision "shell", path: "mysql.sh"
 
     mysql.vm.provider "virtualbox" do |vb|
       vb.memory = 1024
@@ -30,6 +32,7 @@ Vagrant.configure("2") do |config|
     react.vm.box = "ubuntu/jammy64"
     react.vm.hostname = "react.local"
     react.vm.network "private_network", ip: "192.168.56.30"
+    react.vm.provision "shell", path: "react.sh"
 
     react.vm.provider "virtualbox" do |vb|
       vb.memory = 1024
