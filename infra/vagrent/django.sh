@@ -1,8 +1,10 @@
 #!/bin/bash
 
-sudo apt update
+set -e
 
-sudo apt install -y \
+apt-get update
+
+apt-get install -y \
     git \
     python3 \
     python3-pip \
@@ -12,3 +14,23 @@ sudo apt install -y \
     pkg-config \
     default-libmysqlclient-dev \
     mysql-client
+
+cd /home/vagrant
+
+if [ ! -d "IMS_DevSecOps" ]; then
+    git clone https://github.com/ltsali8220/IMS_DevSecOps.git
+fi
+
+cd IMS_DevSecOps/backend
+
+python3 -m venv venv
+
+source venv/bin/activate
+
+pip install --upgrade pip
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py collectstatic --noinput
