@@ -31,6 +31,13 @@ pip install --upgrade pip
 
 pip install -r requirements.txt
 
+# Create env file if required
+if [ ! -f .env ]; then
+    cp .env.example .env || true
+fi
+
 python manage.py migrate
 
 python manage.py collectstatic --noinput
+
+python manage.py check
