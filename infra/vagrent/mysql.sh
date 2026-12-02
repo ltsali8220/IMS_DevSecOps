@@ -14,3 +14,5 @@ sudo mysql -e "CREATE USER IF NOT EXISTS 'crmuser'@'%' IDENTIFIED BY 'Password@1
 sudo mysql -e "GRANT ALL PRIVILEGES ON crmdb.* TO 'crmuser'@'%';"
 
 sudo mysql -e "FLUSH PRIVILEGES;"
+
+echo "MySQL setup completed successfully."
