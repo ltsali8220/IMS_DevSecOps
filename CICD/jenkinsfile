@@ -1,0 +1,66 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/ltsali8220/IMS_DevSecOps.git'
+            }
+        }
+        stage('SAST - Bandit') {
+            steps {
+                sh '''
+                    pip3 install --break-system-packages bandit
+                    ~/.local/bin/bandit -r . || true
+                '''
+            }
+        }
+        stage('Secret Scan - Gitleaks') {
+            steps {
+                sh '''
+                    gitleaks detect . --verbose
+                
+                '''
+            }
+        }
+        stage('SCA - Python Dependencies') {
+            steps {
+                sh '''
+                    pip3 install --break-system-packages pip-audit
+                    ~/.local/bin/pip-audit || true
+                '''
+            }
+        }
+        stage('SCA - NPM  Audit') {
+            steps {
+                sh '''
+                    cd frontend
+                    npm install
+                    npm audit --audit-level=high || true
+                '''
+            }
+        }
+        stage('Build Frontend') {
+            steps {
+                sh '''
+                    cd frontend
+                    npm install
+                    npm run build
+                '''
+            }
+        }
+        stage('Django validation') {
+            steps {
+                sh '''
+                    cd backend
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    pip install -r requirements.txt
+                    python3 manage.py check
+                '''
+            }
+        }
+        
+    }
+}
